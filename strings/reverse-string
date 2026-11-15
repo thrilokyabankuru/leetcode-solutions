@@ -1,0 +1,29 @@
+//https://leetcode.com/problems/reverse-string/
+
+class Solution {
+    public void reverseString(char[] s) {
+     //  int n=s.length;
+         int i=0;
+ 
+      // while(n!=0){      
+     //   char temp=s[i];
+      //  s[i]=s[(s.length-1)-i];
+     //   s[(s.length-1)-i]= temp;
+      //  i++;
+     //   n=n/2;
+   //    }
+
+        int j = s.length-1;
+        int k = s.length/2;
+        while(i != k ) {
+            char temp = s[i];
+            s[i] = s[j];
+            s[j] = temp;
+            i++;
+            j--;
+        }
+ 
+    }
+}
+
+ 
