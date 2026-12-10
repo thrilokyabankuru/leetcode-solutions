@@ -1,0 +1,43 @@
+class Solution {
+    public int firstUniqChar(String s) {
+        // Example for "loveleetcode":  'l' -> [0, 4],  'o' -> [1, 9],  'v' -> [2] ...
+        // "Linked" means the notebook remembers the order in which letters
+     
+        Map<Character, List<Integer>> charIndices = new LinkedHashMap<>();
+
+        // This will hold our final answer. We start with -1, which means "no unique letter found yet".
+
+        int ind = -1;
+
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            charIndices.putIfAbsent(ch, new ArrayList<>());
+
+            // Write down the current position on this letter's page.
+            charIndices.get(ch).add(i);
+        }
+
+        // STEP 2: Go through the notebook, one letter at a time,
+        // in the order the letters first appeared in the word.
+
+        for (Map.Entry<Character, List<Integer>> entry : charIndices.entrySet()) {
+
+            // If a letter's page has only ONE position written on it,
+            // that letter appears exactly once in the word, so it is unique.
+
+            if (entry.getValue().size() == 1) {
+
+                // Save that single position as our answer.
+                ind = entry.getValue().get(0);
+
+                // Stop searching. Because we check in order of first appearance,
+                // the first unique letter we meet is the one we want.
+                break;
+            }
+        }
+
+        // Give back the answer:
+        // the position of the first unique letter, or -1 if every letter repeats.
+        return ind;
+    }
+}
